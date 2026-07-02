@@ -140,12 +140,15 @@ behavior.
   operation, and audit load failures from true empty platform state.
 - Local onboarding E2E now validates `moira up`, demo-agent chat, run listing,
   stored events, and produced artifacts.
+- Load-oriented API regressions now cover long run-event timelines with
+  cursor/tail reads and larger artifact-library result sets with date/type
+  filters plus pagination.
 
 ## Backlog
 
 - Production auth hardening: continued scope and rate-limit coverage for new
   sensitive endpoints.
-- Durable control-plane polish: load-oriented API tests and dead-letter
+- Durable control-plane polish: extend load-oriented API and dead-letter
   traceability regression checks as schemas evolve.
 - Kubernetes deployment execution: wire optional kind/controller smoke into CI
   only when cluster credentials and execution budget are available.
