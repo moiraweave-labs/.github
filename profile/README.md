@@ -8,30 +8,32 @@ agents: sessions, messages, runs, events, logs, cancellation, health, and
 artifacts. The agent runtime keeps its own reasoning loop, tools, memory, and
 domain behavior.
 
-```yaml
-apiVersion: moiraweave.io/v1alpha1
-kind: Workload
-metadata:
-  name: hermes
-spec:
-  type: agent-service
-  image: ghcr.io/nousresearch/hermes-agent:latest
-  execution:
-    mode: session
-    timeoutSeconds: 172800
-  ports:
-    - name: http
-      port: 8000
-  agent:
-    adapter: hermes
-    workspaceMount: /workspace
-    exposedChannels: [ui, api]
-```
+## Try the demo agent
+
+Use Git, uv and Docker with Compose. The PyPI release 0.3.1 lacks
+`moira up`. This command replaces any existing uv installation of the CLI
+with a tested revision that binds local services to 127.0.0.1. No provider key is needed.
 
 ```bash
-uv tool install moiraweave-cli
+uv tool install --force --python 3.13 git+https://github.com/moiraweave-labs/moiraweave-cli.git@ce2987d1df9dd62719e22ce5fbec80a3f381c1b3
+mkdir my-moiraweave-workspace
+cd my-moiraweave-workspace
 moira up
+moira agent chat demo-agent "hello" --watch
 ```
+
+Open [Agent Console](http://localhost:3000/agents) with `admin` /
+`demo-password` for local testing. The demo echoes the message and writes
+`demo-reply.json`. Open the run to inspect its events and artifact.
+
+Run `moira doctor` to diagnose startup issues. To stop the demo and retain
+its data, run this from the workspace. Restart with `moira up`.
+
+```bash
+docker compose -f docker-compose.yml -f .moiraweave/deploy/docker-compose.workloads.yml down
+```
+
+[Connect your own agent](https://moiraweave-labs.github.io/moiraweave-docs/quickstart/) once the demo works.
 
 ## Repositories
 
