@@ -1,12 +1,13 @@
 # MoiraWeave Labs
 
-**Self-hosted AI workload and agent operations platform.**
+MoiraWeave is a self-hosted dashboard and CLI for running AI workloads.
+Connect an agent, send a message and follow the run from dispatch to its
+response. If a request stalls, the same console shows worker health,
+events and deployment status.
 
-MoiraWeave deploys and operates model services, pipelines, and long-running
-agent runtimes from one manifest model. It manages the control plane around
-agents: sessions, messages, runs, events, logs, cancellation, health, and
-artifacts. The agent runtime keeps its own reasoning loop, tools, memory, and
-domain behavior.
+[Quickstart](https://moiraweave-labs.github.io/moiraweave-docs/quickstart/) · [Local model guide](https://moiraweave-labs.github.io/moiraweave-docs/local-assistant/) · [Architecture](https://moiraweave-labs.github.io/moiraweave-docs/architecture/)
+
+![A local deployment with the echo agent and an Ollama assistant, both healthy](https://raw.githubusercontent.com/moiraweave-labs/.github/main/assets/workloads.png)
 
 ## Try the demo agent
 
@@ -23,8 +24,10 @@ moira agent chat demo-agent "hello" --watch
 ```
 
 Open [Agent Console](http://localhost:3000/agents) with `admin` /
-`demo-password` for local testing. The demo echoes the message and writes
-`demo-reply.json`. Open the run to inspect its events and artifact.
+`demo-password` for local testing. The demo echoes the message and registers metadata for
+`demo-reply.json`. Choose **Inspect** to see events and artifact details.
+
+For a model-generated reply, [connect Ollama](https://moiraweave-labs.github.io/moiraweave-docs/local-assistant/).
 
 Run `moira doctor` to diagnose startup issues. To stop the demo and retain
 its data, run this from the workspace. Restart with `moira up`.
@@ -32,8 +35,6 @@ its data, run this from the workspace. Restart with `moira up`.
 ```bash
 docker compose -f docker-compose.yml -f .moiraweave/deploy/docker-compose.workloads.yml down
 ```
-
-[Connect your own agent](https://moiraweave-labs.github.io/moiraweave-docs/quickstart/) once the demo works.
 
 ## Repositories
 
